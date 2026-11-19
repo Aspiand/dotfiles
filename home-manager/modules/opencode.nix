@@ -208,6 +208,32 @@
         name = "vercel";
         mode = "dark";
       };
+      animations = true;
+      tabs = {
+        mode = "auto";
+        layout = "horizontal";
+      };
+      attention = {
+        notifications = true;
+        sound = true;
+      };
+      terminal.title = true;
+      diffs = {
+        wrap = "word";
+        single = false;
+        tree = true;
+        view = "unified";
+      };
+      session = {
+        sidebar = "hide";
+        scrollbar = true;
+        thinking = "hide";
+        # permissions = "autoaccept";
+        markdown = "rendered";
+        grouping = "auto";
+        verbosity = "low";
+        tps = true;
+      };
     };
 
     context = ''
