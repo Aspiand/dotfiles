@@ -34,6 +34,8 @@
 
       enabled = filterAttrs (_: p: p.enable) cfg.backups;
 
+      effectiveSettings = p: lib.recursiveUpdate cfg.settings p.settings;
+
       mkWrapper =
         name: p:
         let
@@ -99,6 +101,15 @@
           '';
         };
 
+        settings = mkOption {
+          type = types.attrsOf types.anything;
+          default = { };
+          description = ''
+            Default rustic TOML config inherited by all backup profiles.
+            Profile settings override matching global values.
+          '';
+        };
+
         backups = mkOption {
           type = types.attrsOf (
             types.submodule (
@@ -161,7 +172,7 @@
         environment.etc = mapAttrs' (
           name: p:
           nameValuePair "rustic/${name}.toml" {
-            source = format.generate "rustic-${name}.toml" p.settings;
+            source = format.generate "rustic-${name}.toml" (effectiveSettings p);
             mode = "0440";
           }
         ) enabled;
