@@ -30,6 +30,8 @@ in
 
     sessionVariables = {
       GOPATH = "${config.xdg.dataHome}/go";
+      # Google Tasks GNOME extension needs Goa's typelib at runtime.
+      GI_TYPELIB_PATH = "${pkgs.gnome-online-accounts}/lib/girepository-1.0";
       QT_QPA_PLATFORM = "wayland";
       ANTHROPIC_BASE_URL = "https://9router.astrapia-kokanue.ts.net/v1";
       ANTHROPIC_API_KEY = "sk-dc180c793b48d514-wiipho-392f44a7"; # TODO: sops
@@ -44,6 +46,7 @@ in
         # cc-switch
         discord
         firefox
+        gnome-online-accounts
         gnome-tweaks
         # gnome-extension-manager
         gradia
@@ -142,6 +145,7 @@ in
       ++ (with pkgs.gnomeExtensions; [
         blur-my-shell
         clipboard-indicator
+        google-tasks
         # kando-integration
         gsconnect
         launch-new-instance
@@ -344,6 +348,7 @@ in
       enabled-extensions = with pkgs.gnomeExtensions; [
         blur-my-shell.extensionUuid
         clipboard-indicator.extensionUuid
+        google-tasks.extensionUuid
         # kando-integration.extensionUuid
         launch-new-instance.extensionUuid
         appindicator.extensionUuid

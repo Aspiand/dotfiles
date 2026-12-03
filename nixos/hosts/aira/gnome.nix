@@ -48,7 +48,7 @@
       gnome-maps
       gnome-music
       # gnome-system-monitor
-      # gnome-weather
+      gnome-weather
       # loupe
       # nautilus
       gnome-connections
