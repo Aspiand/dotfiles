@@ -51,5 +51,19 @@
       key = "media";
       mode = "0400";
     };
+
+    "rustic/services-gdrive" = {
+      sopsFile = ../../../secrets/rustic.yml;
+      format = "yaml";
+      key = "services-gdrive";
+      mode = "0400";
+    };
+
+    "rustic/media-gdrive" = {
+      sopsFile = ../../../secrets/rustic.yml;
+      format = "yaml";
+      key = "media-gdrive";
+      mode = "0400";
+    };
   };
 }

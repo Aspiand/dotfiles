@@ -177,6 +177,12 @@
         enable = true;
         address = "http://127.0.0.1:9091";
       };
+      settings = {
+        backup."exclude-if-present" = [ ".nobackup" ];
+        forget."keep-daily" = 14;
+        forget."keep-weekly" = 8;
+        forget."keep-monthly" = 24;
+      };
       backups.services = {
         enable = true;
         timerConfig = {
@@ -185,6 +191,11 @@
         };
         environmentFile = config.sops.secrets."rustic/services".path;
         settings = {
+          init = {
+            set-compression = 3;
+            set-datapack-size = "32 MiB";
+            set-treepack-size = "4 MiB";
+          };
           global.check-index = true;
           backup.skip-if-unchanged = true;
           backup."exclude-if-present" = [ ".nobackup" ];
@@ -201,9 +212,6 @@
               ];
             }
           ];
-          forget."keep-daily" = 14;
-          forget."keep-weekly" = 8;
-          forget."keep-monthly" = 24;
         };
       };
       backups.media = {
@@ -214,9 +222,13 @@
           Persistent = true;
         };
         settings = {
+          init = {
+            set-compression = 0;
+            set-datapack-size = "128 MiB";
+            set-treepack-size = "4 MiB";
+          };
           backup = {
             skip-if-unchanged = true;
-            exclude-if-present = [ ".nobackup" ];
             globs = [
               "!encoded-video"
               "!thumbs"
@@ -229,10 +241,27 @@
               }
             ];
           };
-          forget."keep-daily" = 14;
-          forget."keep-weekly" = 8;
-          forget."keep-monthly" = 24;
         };
+      };
+
+      backups.services-gdrive = {
+        enable = true;
+        timerConfig = {
+          OnCalendar = "*:20:00";
+          Persistent = true;
+        };
+        environmentFile = config.sops.secrets."rustic/services-gdrive".path;
+        settings = config.services.rustic.backups.services.settings;
+      };
+
+      backups.media-gdrive = {
+        enable = true;
+        timerConfig = {
+          OnCalendar = "*:50:30";
+          Persistent = true;
+        };
+        environmentFile = config.sops.secrets."rustic/media-gdrive".path;
+        settings = config.services.rustic.backups.media.settings;
       };
     };
   };
