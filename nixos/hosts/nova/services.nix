@@ -191,11 +191,6 @@
         };
         environmentFile = config.sops.secrets."rustic/services".path;
         settings = {
-          init = {
-            set-compression = 3;
-            set-datapack-size = "32 MiB";
-            set-treepack-size = "4 MiB";
-          };
           global.check-index = true;
           backup.skip-if-unchanged = true;
           backup."exclude-if-present" = [ ".nobackup" ];
@@ -222,11 +217,6 @@
           Persistent = true;
         };
         settings = {
-          init = {
-            set-compression = 0;
-            set-datapack-size = "128 MiB";
-            set-treepack-size = "4 MiB";
-          };
           backup = {
             skip-if-unchanged = true;
             globs = [
