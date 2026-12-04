@@ -36,6 +36,19 @@
 
       effectiveSettings = p: lib.recursiveUpdate cfg.settings p.settings;
 
+      validatedConfig =
+        name: p:
+        let
+          rawConfig = format.generate "rustic-${name}.toml" (effectiveSettings p);
+        in
+        pkgs.runCommand "rustic-${name}-config-validated" { } ''
+          mkdir -p "$TMPDIR/rustic"
+          cp ${rawConfig} "$TMPDIR/rustic/${name}.toml"
+          cd "$TMPDIR/rustic"
+          ${cfg.package}/bin/rustic -P ${name} show-config >/dev/null
+          cp ${rawConfig} "$out"
+        '';
+
       mkWrapper =
         name: p:
         let
@@ -172,7 +185,7 @@
         environment.etc = mapAttrs' (
           name: p:
           nameValuePair "rustic/${name}.toml" {
-            source = format.generate "rustic-${name}.toml" (effectiveSettings p);
+            source = validatedConfig name p;
             mode = "0440";
           }
         ) enabled;
