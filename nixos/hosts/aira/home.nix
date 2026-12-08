@@ -88,6 +88,7 @@ in
         # sqlmap
         # steam-run
         sops
+        t3code
         traceroute
         # umu-launcher
         # winePackages.wayland
