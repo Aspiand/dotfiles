@@ -61,6 +61,7 @@ in
         # spotify
         tor-browser
         winboat
+        zotero
 
         # CLI
         # act
@@ -73,6 +74,7 @@ in
         distrobox
         # gallery-dl
         # gemini-cli
+        firecrawl-cli
         gh
         # gnumake
         # gocryptfs
