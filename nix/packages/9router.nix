@@ -18,11 +18,11 @@
     {
       packages."9router" = pkgs.stdenv.mkDerivation rec {
         pname = "9router";
-        version = "0.6.2";
+        version = "0.6.3";
 
         src = pkgs.fetchurl {
           url = "https://registry.npmjs.org/9router/-/9router-${version}.tgz";
-          hash = "sha256-S4A9RncfIZhHfcRb8cV76z20bzPTo/cP9RXWUuLI+a8=";
+          hash = "sha256-s4lRHtZBTRziMLWJs7B/B5y0RpI8+CbiIeCYUpqtYP8=";
         };
 
         nativeBuildInputs = [ pkgs.makeWrapper ];
